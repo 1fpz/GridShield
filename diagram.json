@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 154.2, "left": -87, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -3.2,
+      "left": -71.2,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 353.9, "left": 201.4, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 374.6, "left": -86.4, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 159.6,
+      "left": 205.4,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 378.35,
+      "left": 124.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 357.6,
+      "left": 49.8,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 255.6,
+      "left": 205.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 407.15,
+      "left": 124.8,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "lcd1:GND", "uno:GND.2", "black", [ "h-57.6", "v326.5" ] ],
+    [ "lcd1:VCC", "uno:5V", "red", [ "h-38.4", "v317" ] ],
+    [ "lcd1:SDA", "uno:A4", "blue", [ "h-48", "v307.5" ] ],
+    [ "lcd1:SCL", "uno:A5", "yellow", [ "v-66.9", "h336", "v364.9" ] ],
+    [ "pot1:GND", "uno:GND.3", "black", [] ],
+    [ "pot1:SIG", "uno:A0", "purple", [] ],
+    [ "pot1:VCC", "uno:5V", "red", [] ],
+    [ "r1:2", "led2:C", "black", [ "h18", "v-182.4" ] ],
+    [ "r1:1", "uno:GND.3", "black", [] ],
+    [ "led2:A", "uno:5", "green", [] ],
+    [ "relay1:GND", "uno:GND.2", "black", [] ],
+    [ "relay1:VCC", "uno:5V", "red", [] ],
+    [ "relay1:IN", "uno:7", "orange", [] ],
+    [ "bz1:1", "uno:GND.1", "black", [] ],
+    [ "bz1:2", "uno:8", "gray", [] ],
+    [ "r2:2", "led1:C", "black", [ "h8.4", "v-115.2" ] ],
+    [ "led1:A", "uno:6", "red", [] ],
+    [ "uno:GND.1", "r2:1", "black", [] ]
+  ],
+  "dependencies": {}
+}
